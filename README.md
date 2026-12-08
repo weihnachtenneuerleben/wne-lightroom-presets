@@ -35,3 +35,7 @@ Im Repo steht als Platzhalter `VornameNachname`. Das Plugin ersetzt ihn beim Ins
 5. Committen und ein **Release** anlegen, Tag nach dem Muster `2026.12.1` (Jahr.Monat.laufende Nummer).
 
 Erst mit dem Release kommt die Änderung bei den Fotografen an. Entwicklungs-Presets erscheinen nach einem Neustart von Lightroom, Export-Presets sofort beim nächsten Öffnen des Export-Dialogs.
+
+## Nutzung
+
+© Weihnachten neu erleben e.V. – alle Rechte vorbehalten. Die Presets sind für das Fototeam von Weihnachten neu erleben bestimmt.
