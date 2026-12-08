@@ -32,7 +32,15 @@ Im Repo steht als Platzhalter `VornameNachname`. Das Plugin ersetzt ihn beim Ins
 2. Die Datei hier **unter gleichem Namen** ersetzen. Die Kennung (`crs:UUID` bzw. `id`) muss gleich bleiben, sonst erkennt das Plugin das Preset als neu.
 3. Bei Export-Presets den Namen wieder auf `VornameNachname` setzen.
 4. Neues Preset: Datei ablegen und eine Zeile in `manifest.txt` ergänzen.
-5. Committen und ein **Release** anlegen, Tag nach dem Muster `2026.12.1` (Jahr.Monat.laufende Nummer).
+5. `sh tools/check.sh` prüft das Paket (läuft auch bei jedem Push auf GitHub).
+6. Committen, pushen und einen Tag nach dem Muster `2026.12.2` (Jahr.Monat.laufende Nummer) setzen. Die Nachricht wird zum Release-Text:
+
+   ```
+   git tag -a 2026.12.2 -m "Was sich geändert hat"
+   git push origin 2026.12.2
+   ```
+
+   GitHub prüft das Paket und legt das **Release** an. Schlägt die Prüfung fehl, entsteht kein Release; den Fehler zeigt der Reiter **Actions**.
 
 Erst mit dem Release kommt die Änderung bei den Fotografen an. Entwicklungs-Presets erscheinen nach einem Neustart von Lightroom, Export-Presets sofort beim nächsten Öffnen des Export-Dialogs.
 
