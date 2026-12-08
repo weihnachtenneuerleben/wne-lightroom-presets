@@ -1,0 +1,37 @@
+# WNE Lightroom Presets
+
+Die gemeinsamen Lightroom-Classic-Presets des Fototeams von [Weihnachten neu erleben](https://weihnachten-neu-erleben.de/).
+
+Verteilt werden sie mit dem Plugin [WNE Preset Sync](https://github.com/weihnachtenneuerleben/wne-lightroom-preset-sync). Das Plugin lädt das **neueste Release** dieses Repos, legt die Presets in die Unterordner `WNE` und setzt in den Export-Presets den Namen des Fotografen ein.
+
+## Inhalt
+
+| Art | Datei | In Lightroom |
+| --- | --- | --- |
+| Entwicklung | `develop/WNE farbe.xmp` | farbe |
+| Entwicklung | `develop/WNE b&w 2025.xmp` | 0 b&w neu |
+| Export | `export/WNE Social Media.lrtemplate` | WNE Social Media (kurze Kante 2400 px, JPEG 80, Datumsstichwort über Metadata Wrangler) |
+| Export | `export/WNE jpg-orig.lrtemplate` | WNE jpg-orig (volle Auflösung) |
+| Export | `export/WNE raw.lrtemplate` | WNE raw (Original) |
+
+`manifest.txt` listet, was zum Paket gehört.
+
+## Dateinamen
+
+Alle Export-Presets benennen nach dem Muster
+
+```
+JJJJMMTT-hhmmss-VornameNachname-Originalname
+```
+
+Im Repo steht als Platzhalter `VornameNachname`. Das Plugin ersetzt ihn beim Installieren durch den Namen, den der Fotograf im Plugin einträgt.
+
+## Ein Preset ändern (nur Teamleitung)
+
+1. Preset in Lightroom anpassen und über das Vorgaben-Menü **Exportieren**.
+2. Die Datei hier **unter gleichem Namen** ersetzen. Die Kennung (`crs:UUID` bzw. `id`) muss gleich bleiben, sonst erkennt das Plugin das Preset als neu.
+3. Bei Export-Presets den Namen wieder auf `VornameNachname` setzen.
+4. Neues Preset: Datei ablegen und eine Zeile in `manifest.txt` ergänzen.
+5. Committen und ein **Release** anlegen, Tag nach dem Muster `2026.12.1` (Jahr.Monat.laufende Nummer).
+
+Erst mit dem Release kommt die Änderung bei den Fotografen an. Entwicklungs-Presets erscheinen nach einem Neustart von Lightroom, Export-Presets sofort beim nächsten Öffnen des Export-Dialogs.
