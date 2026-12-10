@@ -69,19 +69,20 @@ if [ -f iso-regeln.txt ]; then
 		NF != 8 { bad("braucht 8 Felder (oder \"Stichwort | ...\")"); next }
 		{
 			k = tolower(t($1)); gsub(/[ \t]+/, " ", k)
+			art = tolower(t($2))
 			if (k == "") bad("Kamera fehlt")
-			if (k in seen) bad(t($1) " steht doppelt"); seen[k] = 1
+			if (art != "luminanz" && art != "farbe") bad("Art muss Luminanz oder Farbe sein")
+			if ((k "|" art) in seen) bad(t($1) " / " t($2) " steht doppelt"); seen[k "|" art] = 1
 			if (k == "standard") std = 1
-			if (t($2) !~ /^[0-9]+ *- *[0-9]+$/) bad("ISO von-bis ungültig (z. B. 1600-3200)")
-			else { split(t($2), a, "-"); if (a[1] + 0 < 1 || a[1] + 0 >= a[2] + 0) bad("ISO von-bis ungültig (z. B. 1600-3200)") }
-			if (t($3) !~ /^[0-9]+ *- *[0-9]+$/) bad("Luminanz von-bis ungültig")
-			else { split(t($3), a, "-"); if (a[1] + 0 > 100 || a[2] + 0 > 100) bad("Luminanz von-bis ungültig (0 bis 100)") }
-			if (t($4) !~ /^\+?[0-9]+$/ || t($4) + 0 > 100) bad("je +1 EV ungültig (z. B. +10)")
-			v = t($5); sub(/^\+/, "", v)
-			if (v !~ /^[0-9]+ *%?$/ || v + 0 > 100) bad("je +10 Tiefen ungültig (z. B. +10%)")
-			if (t($6) !~ /^\+?[0-9]+$/ || t($6) + 0 > 100) bad("höchstens ungültig (0 bis 100)")
-			if (t($7) != "-" && (t($7) !~ /^\+?[0-9]+$/ || t($7) + 0 > 100)) bad("Farbe ungültig (0 bis 100 oder -)")
-			if (tolower(t($8)) != "ja" && tolower(t($8)) != "nein") bad("nur bei 0 muss ja oder nein sein")
+			if (t($3) !~ /^[0-9]+ *- *[0-9]+$/) bad("ISO von-bis ungültig (z. B. 1600-3200)")
+			else { split(t($3), a, "-"); if (a[1] + 0 < 1 || a[1] + 0 >= a[2] + 0) bad("ISO von-bis ungültig (z. B. 1600-3200)") }
+			if (t($4) !~ /^[0-9]+ *- *[0-9]+$/) bad("Wert von-bis ungültig")
+			else { split(t($4), a, "-"); if (a[1] + 0 > 100 || a[2] + 0 > 100) bad("Wert von-bis ungültig (0 bis 100)") }
+			if (t($5) !~ /^\+?[0-9]+$/ || t($5) + 0 > 100) bad("je +1 EV ungültig (z. B. +10)")
+			v = t($6); sub(/^\+/, "", v)
+			if (v !~ /^[0-9]+ *%?$/ || v + 0 > 100) bad("je +10 Tiefen ungültig (z. B. +10% oder +10)")
+			if (t($7) !~ /^\+?[0-9]+$/ || t($7) + 0 > 100) bad("höchstens ungültig (0 bis 100)")
+			if (tolower(t($8)) != "ja" && tolower(t($8)) != "nein") bad("nur bei Standard muss ja oder nein sein")
 			n++
 		}
 		END {
