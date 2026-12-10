@@ -11,8 +11,9 @@
 #             Standard. Ohne passende Zeile bleibt der Wert unverändert.
 #             Den genauen Kameranamen zeigt das Plugin vor dem Ändern an.
 # Art:        Luminanz (Luminanz-Rauschreduzierung) oder Farbe (Farb-Rauschreduzierung).
-# ISO:        unterhalb gilt der erste Wert, oberhalb der zweite,
-#             dazwischen steigt er logarithmisch (je ISO-Verdopplung gleich viel).
+# ISO:        unterhalb gilt der Lightroom-Standard (Luminanz 0, Farbe 25), an der
+#             unteren Grenze der erste Wert, oberhalb der zweite, dazwischen steigt
+#             er logarithmisch (je ISO-Verdopplung gleich viel). Wie Bulk Develop.
 # je +1 EV:   Zuschlag in Punkten, wenn die Belichtung in Lightroom angehoben wurde.
 # je +10 Tiefen: Zuschlag, wenn die Tiefen angehoben wurden: +10% in Prozent,
 #             +10 in Punkten.
