@@ -1,5 +1,5 @@
 # Rauschreduzierung nach ISO für WNE Preset Sync
-# (Zusatzmoduloptionen > WNE Rauschreduzierung nach ISO, ersetzt Bulk Develop).
+# (Plug-in-Extras > Rauschreduzierung nach ISO, ersetzt Bulk Develop).
 # Gilt nur für Raw-Fotos (keine HDR-/Pano-DNGs).
 #
 # Eine Zeile je Kamera und Art (Luminanz oder Farbe), Felder mit | getrennt:

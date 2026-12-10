@@ -14,7 +14,7 @@ Verteilt werden sie mit dem Plugin [WNE Preset Sync](https://github.com/weihnach
 | Export | `export/WNE jpg-orig.lrtemplate` | WNE jpg-orig (volle Auflösung) |
 | Export | `export/WNE raw.lrtemplate` | WNE raw (Original) |
 
-`manifest.txt` listet, was zum Paket gehört. Dazu kommt `iso-regeln.txt`: die Team-Vorauswahl für die Rauschreduzierung nach ISO (im Plugin unter Zusatzmoduloptionen > **WNE Rauschreduzierung nach ISO**, ersetzt Bulk Develop).
+`manifest.txt` listet, was zum Paket gehört. Dazu kommt `iso-regeln.txt`: die Team-Vorauswahl für die Rauschreduzierung nach ISO (im Plugin unter Plug-in-Extras > **Rauschreduzierung nach ISO**, ersetzt Bulk Develop).
 
 ## Dateinamen
 
