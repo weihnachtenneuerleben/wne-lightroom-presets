@@ -56,5 +56,40 @@ fi
 # Kennungen nur einmal
 if cat develop/*.xmp 2>/dev/null | grep -oE 'crs:UUID="[^"]+"' | sort | uniq -d | grep .; then err "doppelte crs:UUID"; fi
 
+# Regeln für die Rauschreduzierung nach ISO (gleiche Regeln wie im Plugin, IsoRules.lua)
+if [ -f iso-regeln.txt ]; then
+	awk -F'|' '
+		function t(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+		function bad(m) { printf "FEHLER: iso-regeln.txt Zeile %d: %s\n", NR, m; fail = 1 }
+		/^[ \t]*(#|$)/ { next }
+		NF == 2 && tolower(t($1)) == "stichwort" {
+			if (t($2) !~ /^[A-Za-z0-9_ -]+$/) bad("Stichwort nur aus Buchstaben, Ziffern, - und _")
+			next
+		}
+		NF != 7 { bad("braucht 7 Felder (oder \"Stichwort | ...\")"); next }
+		{
+			k = tolower(t($1)); gsub(/[ \t]+/, " ", k)
+			if (k == "") bad("Kamera fehlt")
+			if (k in seen) bad(t($1) " steht doppelt"); seen[k] = 1
+			if (k == "standard") std = 1
+			if (t($2) !~ /^[0-9]+ *- *[0-9]+$/) bad("ISO von-bis ungültig (z. B. 1600-3200)")
+			else { split(t($2), a, "-"); if (a[1] + 0 < 1 || a[1] + 0 >= a[2] + 0) bad("ISO von-bis ungültig (z. B. 1600-3200)") }
+			if (t($3) !~ /^[0-9]+ *- *[0-9]+$/) bad("Luminanz von-bis ungültig")
+			else { split(t($3), a, "-"); if (a[1] + 0 > 100 || a[2] + 0 > 100) bad("Luminanz von-bis ungültig (0 bis 100)") }
+			if (t($4) !~ /^\+?[0-9]+$/ || t($4) + 0 > 100) bad("je +1 EV ungültig (z. B. +10)")
+			v = t($5); sub(/^\+/, "", v)
+			if (v !~ /^[0-9]+ *%?$/ || v + 0 > 100) bad("je +10 Tiefen ungültig (z. B. +10%)")
+			if (t($6) !~ /^\+?[0-9]+$/ || t($6) + 0 > 100) bad("höchstens ungültig (0 bis 100)")
+			if (t($7) != "-" && (t($7) !~ /^\+?[0-9]+$/ || t($7) + 0 > 100)) bad("Farbe ungültig (0 bis 100 oder -)")
+			n++
+		}
+		END {
+			if (n == 0) { print "FEHLER: iso-regeln.txt enthält keine Regel"; fail = 1 }
+			else if (!std) print "Hinweis: iso-regeln.txt ohne Zeile Standard, Kameras ohne eigene Zeile bleiben unverändert"
+			if (!fail) printf "ok: iso-regeln.txt (%d Regeln)\n", n
+			exit fail
+		}' iso-regeln.txt || FAIL=1
+fi
+
 [ "$FAIL" = 0 ] && echo "ok: Paket in Ordnung ($N Presets)"
 exit $FAIL

@@ -1,0 +1,23 @@
+# Rauschreduzierung nach ISO für WNE Preset Sync
+# (Zusatzmoduloptionen > WNE Rauschreduzierung nach ISO, ersetzt Bulk Develop).
+# Gilt nur für Raw-Fotos (keine HDR-/Pano-DNGs).
+#
+# Eine Zeile je Kamera, Felder mit | getrennt:
+#   Kamera | ISO von-bis | Luminanz von-bis | je +1 EV | je +10 Tiefen | höchstens | Farbe
+#
+# Kamera:     Standard, ein Hersteller (Canon, Nikon, Sony, Fujifilm, Olympus …)
+#             oder ein Modell (z. B. Nikon Z 6_2). Olympus gilt auch für OM System.
+#             Die genaueste Zeile gilt: Modell vor Hersteller vor Standard.
+#             Den genauen Kameranamen zeigt das Plugin vor dem Ändern an.
+# ISO:        unterhalb gilt der erste Luminanz-Wert, oberhalb der zweite,
+#             dazwischen steigt er logarithmisch.
+# je +1 EV:   Zuschlag, wenn die Belichtung in Lightroom angehoben wurde.
+# je +10 Tiefen: Zuschlag in Prozent, wenn die Tiefen angehoben wurden.
+# höchstens:  Obergrenze der Luminanz-Rauschreduzierung.
+# Farbe:      Farb-Rauschreduzierung (Lightroom-Standard 25), - = nicht ändern.
+#
+# Stichwort für alle geänderten Fotos (Zeile weglassen = kein Stichwort).
+
+Standard | 1600-3200 | 0-40 | +10 | +10% | 50 | 25
+Olympus  |  800-1600 | 0-40 | +10 | +10% | 50 | 25
+Stichwort | auto-iso-update
