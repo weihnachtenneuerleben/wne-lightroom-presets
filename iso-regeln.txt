@@ -3,7 +3,7 @@
 # Gilt nur für Raw-Fotos (keine HDR-/Pano-DNGs).
 #
 # Eine Zeile je Kamera, Felder mit | getrennt:
-#   Kamera | ISO von-bis | Luminanz von-bis | je +1 EV | je +10 Tiefen | höchstens | Farbe
+#   Kamera | ISO von-bis | Luminanz von-bis | je +1 EV | je +10 Tiefen | höchstens | Farbe | nur bei 0
 #
 # Kamera:     Standard, ein Hersteller (Canon, Nikon, Sony, Fujifilm, Olympus …)
 #             oder ein Modell (z. B. Nikon Z 6_2). Olympus gilt auch für OM System.
@@ -15,9 +15,10 @@
 # je +10 Tiefen: Zuschlag in Prozent, wenn die Tiefen angehoben wurden.
 # höchstens:  Obergrenze der Luminanz-Rauschreduzierung.
 # Farbe:      Farb-Rauschreduzierung (Lightroom-Standard 25), - = nicht ändern.
+# nur bei 0:  ja = Luminanz nur setzen, solange sie noch auf 0 steht; von Hand
+#             gesetzte Werte bleiben, ein zweiter Lauf ändert nichts. nein = immer setzen.
 #
 # Stichwort für alle geänderten Fotos (Zeile weglassen = kein Stichwort).
 
-Standard | 1600-3200 | 0-40 | +10 | +10% | 50 | 25
-Olympus  |  800-1600 | 0-40 | +10 | +10% | 50 | 25
+Standard | 1600-16000 | 0-30 | +10 | +10% | 50 | - | ja
 Stichwort | auto-iso-update

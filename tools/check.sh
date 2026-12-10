@@ -66,7 +66,7 @@ if [ -f iso-regeln.txt ]; then
 			if (t($2) !~ /^[A-Za-z0-9_ -]+$/) bad("Stichwort nur aus Buchstaben, Ziffern, - und _")
 			next
 		}
-		NF != 7 { bad("braucht 7 Felder (oder \"Stichwort | ...\")"); next }
+		NF != 8 { bad("braucht 8 Felder (oder \"Stichwort | ...\")"); next }
 		{
 			k = tolower(t($1)); gsub(/[ \t]+/, " ", k)
 			if (k == "") bad("Kamera fehlt")
@@ -81,6 +81,7 @@ if [ -f iso-regeln.txt ]; then
 			if (v !~ /^[0-9]+ *%?$/ || v + 0 > 100) bad("je +10 Tiefen ungültig (z. B. +10%)")
 			if (t($6) !~ /^\+?[0-9]+$/ || t($6) + 0 > 100) bad("höchstens ungültig (0 bis 100)")
 			if (t($7) != "-" && (t($7) !~ /^\+?[0-9]+$/ || t($7) + 0 > 100)) bad("Farbe ungültig (0 bis 100 oder -)")
+			if (tolower(t($8)) != "ja" && tolower(t($8)) != "nein") bad("nur bei 0 muss ja oder nein sein")
 			n++
 		}
 		END {
