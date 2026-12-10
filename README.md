@@ -10,7 +10,7 @@ Verteilt werden sie mit dem Plugin [WNE Preset Sync](https://github.com/weihnach
 | --- | --- | --- |
 | Entwicklung | `develop/WNE farbe.xmp` | farbe |
 | Entwicklung | `develop/WNE b&w 2025.xmp` | 0 b&w neu |
-| Export | `export/WNE Social Media.lrtemplate` | WNE Social Media (kurze Kante 2400 px, JPEG 80, Datumsstichwort über Metadata Wrangler) |
+| Export | `export/WNE Social Media.lrtemplate` | WNE Social Media (kurze Kante 2400 px, JPEG 80, Datumsstichwort über das Plugin) |
 | Export | `export/WNE jpg-orig.lrtemplate` | WNE jpg-orig (volle Auflösung) |
 | Export | `export/WNE raw.lrtemplate` | WNE raw (Original) |
 

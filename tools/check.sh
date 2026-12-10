@@ -49,7 +49,7 @@ for f in develop/*.xmp export/*.lrtemplate filter/*.lrtemplate; do
 done
 
 # keine Pfade eines bestimmten Rechners
-if grep -rnE '/Users/|C:\\\\Users|/home/' --include='*.xmp' --include='*.lrtemplate' --exclude-dir=.git .; then
+if grep -rnE '/Users/|/Volumes/|C:\\\\Users|/home/' --include='*.xmp' --include='*.lrtemplate' --exclude-dir=.git .; then
 	err "lokale Pfade gefunden (siehe oben), bitte aus dem Preset entfernen"
 fi
 
