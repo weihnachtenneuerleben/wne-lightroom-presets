@@ -26,7 +26,7 @@
 
 Standard   | Luminanz | 1600-16000 | 0-30 | +10 | +10% | 50 | ja
 
-Nikon Z6_3 | Luminanz | 1600-6400  | 0-50 | +10 | +0   | 50 | nein
-Nikon Z6_3 | Farbe    | 1600-6400  | 0-50 | +10 | +10  | 50 | nein
+Nikon Z6_3 | Luminanz | 1600-64000 | 0-50 | +10 | +0   | 50 | nein
+Nikon Z6_3 | Farbe    | 1600-64000 | 0-50 | +10 | +10  | 50 | nein
 
 Stichwort  | auto-iso-update
