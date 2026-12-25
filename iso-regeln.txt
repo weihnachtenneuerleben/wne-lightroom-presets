@@ -1,4 +1,4 @@
-# Rauschreduzierung nach ISO für WNE Preset Sync
+# Rauschreduzierung nach ISO für das WNE Lightroom Plugin
 # (Datei > Plug-in-Extras > Rauschreduzierung nach ISO).
 # Gilt nur für Raw-Fotos (keine HDR-/Pano-DNGs).
 #
