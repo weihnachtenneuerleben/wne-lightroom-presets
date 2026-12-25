@@ -15,8 +15,8 @@ s = {
 			{
 				id = "com.github.weihnachtenneuerleben.wnepresetsync.datumsstichwort",
 				pluginId = "com.github.weihnachtenneuerleben.wnepresetsync",
-				pluginName = "WNE Preset Sync",
-				pluginUrl = "https://github.com/weihnachtenneuerleben/wne-lightroom-preset-sync",
+				pluginName = "WNE Lightroom Plugin",
+				pluginUrl = "https://github.com/weihnachtenneuerleben/wne-lightroom-plugin",
 				title = "WNE Datumsstichwort",
 			},
 		},

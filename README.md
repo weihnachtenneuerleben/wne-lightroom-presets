@@ -2,7 +2,7 @@
 
 Die gemeinsamen Lightroom-Classic-Presets des Fototeams von [Weihnachten neu erleben](https://weihnachten-neu-erleben.de/).
 
-Verteilt werden sie mit dem Plugin [WNE Preset Sync](https://github.com/weihnachtenneuerleben/wne-lightroom-preset-sync). Das Plugin lädt das **neueste Release** dieses Repos, legt die Presets in die Unterordner `WNE` und setzt in den Export-Presets den Namen des Fotografen ein.
+Verteilt werden sie mit dem [WNE Lightroom Plugin](https://github.com/weihnachtenneuerleben/wne-lightroom-plugin). Das Plugin lädt das **neueste Release** dieses Repos, legt die Presets in die Unterordner `WNE` und setzt in den Export-Presets den Namen des Fotografen ein.
 
 ## Inhalt
 

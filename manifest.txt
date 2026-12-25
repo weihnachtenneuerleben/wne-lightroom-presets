@@ -1,5 +1,5 @@
 # WNE Lightroom Presets – Inhalt des Pakets
-# Diese Datei liest das Plugin „WNE Preset Sync“. Eine Zeile je Preset:
+# Diese Datei liest das WNE Lightroom Plugin. Eine Zeile je Preset:
 #   Art | Datei | Anzeigename
 # Art: develop (Entwicklung, .xmp), export (Export, .lrtemplate), filter (Bibliotheksfilter, .lrtemplate)
 # Die Paketversion ist der Name des GitHub-Releases (Tag), z. B. 2026.12.1.
