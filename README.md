@@ -6,6 +6,10 @@ Verteilt werden sie mit dem [WNE Lightroom Plugin](https://github.com/weihnachte
 
 ## Inhalt
 
+![Entwicklungs-Presets im Vergleich: ohne Preset, farbe, 0 b&w neu (schematisch)](bilder/entwicklung.svg)
+
+![Export-Presets: WNE Social Media, WNE jpg-orig, WNE raw](bilder/export.svg)
+
 | Art | Datei | In Lightroom |
 | --- | --- | --- |
 | Entwicklung | `develop/WNE farbe.xmp` | farbe |
@@ -24,6 +28,8 @@ Alle Export-Presets benennen nach dem Muster
 JJJJMMTT-hhmmss-VornameNachname-Originalname
 ```
 
+![Beispiel: Datum, Uhrzeit, Name, Originalname](bilder/dateiname.svg)
+
 Im Repo steht als Platzhalter `VornameNachname`. Das Plugin ersetzt ihn beim Installieren durch den Namen, den der Fotograf im Plugin einträgt.
 
 ## Ein Preset ändern (nur Teamleitung)
@@ -33,8 +39,9 @@ Im Repo steht als Platzhalter `VornameNachname`. Das Plugin ersetzt ihn beim Ins
 3. Bei Export-Presets den Namen wieder auf `VornameNachname` setzen.
 4. Neues Preset: Datei ablegen und eine Zeile in `manifest.txt` ergänzen.
    ISO-Regeln: `iso-regeln.txt` direkt bearbeiten, der Aufbau steht oben in der Datei. Für eine neue Kamera eine Zeile mit Hersteller oder Modell ergänzen; den genauen Namen zeigt das Plugin vor dem Ändern an.
-5. `sh tools/check.sh` prüft das Paket (läuft auch bei jedem Push auf GitHub).
-6. Committen, pushen und einen Tag nach dem Muster `2026.12.2` (Jahr.Monat.laufende Nummer) setzen. Die Nachricht wird zum Release-Text:
+5. `sh tools/check.sh` prüft das Paket (läuft auch bei jedem Pull Request auf GitHub).
+6. Die Änderung über einen Pull Request nach `main` bringen. `main` ist geschützt: Direkt pushen geht nicht, und die Prüfung muss grün sein.
+7. Auf dem neuen Stand von `main` einen Tag nach dem Muster `2026.12.2` (Jahr.Monat.laufende Nummer) setzen. Die Nachricht wird zum Release-Text:
 
    ```
    git tag -a 2026.12.2 -m "Was sich geändert hat"
